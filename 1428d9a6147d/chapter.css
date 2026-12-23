@@ -1,0 +1,97 @@
+/* Chapter 0: laid out as a bench, the column at the left, the laboratory at the right with the step's panel over it. A phone
+   scrolls: the column, the two lanes, the panel. */
+.chapter { flex: 1; min-height: 0; display: grid; grid-template-columns: 310px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "head head" "column scene" "status status"; }
+.chapter .stages.chapter-stages { position: absolute; left: 50%; transform: translateX(-50%); padding: 0; }
+.chapter .head { position: relative; }
+.chapter-column { grid-area: column; display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--border); }
+.chapter-controls { flex: 1; min-height: 0; overflow: auto; padding: 18px 16px 16px; }
+.chapter-controls > section { display: grid; gap: 10px; }
+.chapter-controls > section + section { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.chapter h2 { font-size: 15px; }
+.model-grid { display: grid; grid-template-columns: 18px repeat(3, 78px); gap: 8px; align-items: center; justify-items: center; font-size: 12px; color: var(--secondary); }
+.model-grid > span { line-height: 1; }
+.model-tile { width: 78px; height: 62px; padding: 0; border: 1px solid var(--border); border-radius: 9px; background: var(--raised); }
+.model-tile svg { display: block; margin: -1px; }
+.model-tile .tile-edge { stroke: color-mix(in srgb, var(--scene-edge), var(--raised) 35%); }
+.model-tile:hover { background: var(--hover); }
+.model-tile[aria-checked="true"] { border-color: var(--accent); background: var(--selected); }
+.model-tile[aria-checked="true"] .tile-edge { stroke: var(--scene-edge); }
+.model-name { padding-left: 26px; font-size: 13.5px; color: var(--secondary); }
+.slider-row { display: grid; grid-template-columns: auto minmax(0, 1fr) 80px; align-items: center; gap: 10px; min-height: var(--small); }
+.slider-name { font: 15px/1 "STIX Two Math", Cambria, serif; color: var(--secondary); }
+.chapter sub { font-size: max(12px, 0.72em); line-height: 0; vertical-align: -0.28em; }
+.slider-row output { font: 13.5px var(--mono); color: var(--accent); text-align: right; white-space: nowrap; }
+.slider-row input { width: 100%; min-height: var(--small); margin: 0; background: none; appearance: none; font-size: 16px; cursor: pointer; }
+.slider-row input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--field-border); }
+.slider-row input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--field-border); }
+.slider-row input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--accent); }
+.slider-row input::-moz-range-thumb { width: 16px; height: 16px; border: none; border-radius: 50%; background: var(--accent); }
+.slider-row input:disabled { cursor: default; }
+.slider-row input:disabled::-webkit-slider-thumb { background: var(--disabled); }
+.slider-row input:disabled::-moz-range-thumb { background: var(--disabled); }
+.why { display: grid; gap: 14px; }
+.why li { position: relative; display: grid; gap: 5px; padding-left: 30px; color: var(--secondary); }
+.why li:not(:last-child)::before { content: ""; position: absolute; left: 10.5px; top: 22px; bottom: -14px; border-left: 1px solid var(--border); }
+.why i { position: absolute; z-index: 1; left: 0; top: 0; display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); font: 600 12px/1 "Segoe UI", Selawik, sans-serif; }
+.why strong { font: 400 15px/1.4 "STIX Two Math", Cambria, serif; }
+.why span { font-size: 12.5px; line-height: 1.4; }
+.why [data-lit="true"] i { border-color: var(--accent); background: var(--selected); color: var(--text); }
+.why [data-lit="true"] strong { color: var(--text); }
+.chapter-foot { display: grid; justify-items: start; gap: 4px; padding: 12px 16px 10px; border-top: 1px solid var(--border); }
+.chapter-foot .main { width: 100%; }
+.chapter-foot .quiet { padding-inline: 4px; font-size: 14px; }
+
+.chapter-scene { grid-area: scene; position: relative; min-width: 0; min-height: 0; overflow: hidden; background: var(--view-bottom); }
+.chapter-lanes, .chapter-lanes canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; }
+.chapter-panel { display: contents; }
+.panel-canvas { display: none; }
+.plot-canvas { position: absolute; touch-action: pan-y pinch-zoom; }
+.plot-canvas[data-turns="true"] { cursor: grab; }
+.plot-canvas[data-turns="true"]:active { cursor: grabbing; }
+.chips-of-element { position: absolute; display: flex; gap: 8px; }
+.matrix-chip { display: flex; align-items: baseline; gap: 6px; min-height: 28px; padding: 3px 10px; border: 1px solid var(--field-border); border-radius: 14px; background: none; font-family: "STIX Two Math", Cambria, serif; }
+.matrix-chip b { font-size: 14px; font-weight: 400; }
+.matrix-chip small { font-size: 12px; color: var(--secondary); }
+.matrix-chip:hover, .matrix-chip[data-hot="true"] { border-color: var(--accent); }
+.matrix-chip:hover b, .matrix-chip[data-hot="true"] b { color: var(--accent); }
+.matrix-chip[aria-expanded="true"] { background: var(--selected); }
+@media (any-pointer: coarse) { .matrix-chip { min-height: 44px; min-width: 44px; margin-top: -4px; align-items: center; border-radius: 22px; } }
+
+.matrix-panel { position: absolute; z-index: 3; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; gap: 4px; padding: 8px 10px 12px 14px; border: 1px solid var(--check-border); border-radius: 12px; background: var(--card); font-family: "STIX Two Math", Cambria, serif; }
+.matrix-panel header { display: flex; align-items: center; gap: 16px; }
+.matrix-panel h2 { margin-right: auto; font: 400 15px/1.3 "STIX Two Math", Cambria, serif; white-space: nowrap; }
+.matrix-panel header p, .matrix-facts { font-size: 12.5px; color: var(--secondary); }
+.matrix-numbers { overflow: auto; min-height: 66px; }
+.matrix-numbers table { border-collapse: separate; border-spacing: 0; font: 12px var(--mono); }
+.matrix-numbers :is(td, th) { height: 22px; padding: 0 8px; text-align: right; white-space: nowrap; }
+.matrix-numbers th { position: sticky; font: 400 13px/1 "STIX Two Math", Cambria, serif; color: var(--secondary); background: var(--card); }
+.matrix-numbers thead :is(th, td) { top: 0; z-index: 1; border-bottom: 1px solid var(--border); }
+.matrix-numbers thead td { position: sticky; left: 0; z-index: 2; background: var(--card); }
+.matrix-numbers tbody th { left: 0; border-right: 1px solid var(--border); }
+.matrix-numbers th i { margin-right: 8px; font: 12px var(--mono); }
+.matrix-numbers [data-sign="0"] { color: var(--secondary); }
+.matrix-numbers [data-sign="1"] { color: var(--matrix-positive); }
+.matrix-numbers [data-sign="-1"] { color: var(--matrix-negative-text); }
+.matrix-numbers [data-lit="true"] > * { background: var(--selected); border-block: 1px solid var(--accent); }
+.matrix-numbers [data-lit="true"] th { color: var(--accent); }
+.matrix-row { font-size: 14px; }
+.matrix-row[data-ok="true"] { color: var(--ready); }
+
+@media (max-width: 1023px) and (min-width: 720px) { .chapter { grid-template-columns: 280px minmax(0, 1fr); } .model-grid { grid-template-columns: 18px repeat(3, 68px); } .model-tile { width: 68px; overflow: hidden; } .model-tile svg { margin-left: -6px; } }
+@media (max-width: 719px) {
+  .chapter { display: block; overflow: auto; }
+  .chapter .head { flex-wrap: wrap; padding: 8px 12px 10px; }
+  .chapter .bench-name { display: flex; }
+  .chapter .stages.chapter-stages { position: static; transform: none; width: 100%; }
+  .chapter-stages li + li { padding-left: 24px; }
+  .chapter-stages li + li::before { width: 24px; }
+  .chapter-column { border: none; }
+  .chapter-controls { overflow: visible; }
+  .chapter-scene { overflow: visible; }
+  .chapter-lanes { position: relative; height: 640px; overflow-x: auto; }
+  .chapter-lanes canvas { min-width: 560px; }
+  .chapter-panel { position: relative; display: block; margin: 12px; }
+  .panel-canvas { display: block; width: 100%; }
+  .matrix-panel { position: static; margin: 12px; max-height: 420px; }
+  .matrix-panel header { gap: 8px; }
+}

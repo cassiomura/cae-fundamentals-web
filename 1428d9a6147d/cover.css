@@ -1,0 +1,82 @@
+/* The cover: the words at the left, the benches on their thread at the right; one column when there is no room for both. */
+.cover { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: minmax(320px, 400px) minmax(0, 860px); align-content: safe center; justify-content: center; gap: 32px 40px; padding: 24px max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); }
+.cover-words { align-self: center; display: grid; justify-items: start; gap: 12px; }
+/* The loading line hangs under the words, so that they stay where they are when it goes; so does the way back, over them. */
+@media (min-width: 1100px) {
+  .cover-words { position: relative; }
+  .cover-loading { position: absolute; top: 100%; left: 0; right: 0; }
+  .cover-back { position: absolute; bottom: calc(100% + 40px); left: 0; }
+}
+.cover-back { padding-inline: 0; }
+.cover-kicker { color: var(--accent); font-weight: 600; font-size: 14px; }
+.cover h1 { font-size: 53px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em; }
+.cover-lead { font-size: 16.5px; line-height: 1.35; color: var(--secondary); }
+.cover-loading { display: grid; gap: 10px; margin-top: 16px; color: var(--secondary); justify-self: stretch; }
+
+.theory-card { display: flex; align-items: center; gap: 16px; width: 100%; margin-top: 18px; padding: 16px 18px; border: 1.2px solid transparent; border-radius: 18px; background: linear-gradient(var(--raised), var(--card) 50%); text-align: left; }
+.theory-card:hover { border-color: var(--accent); background: linear-gradient(var(--raised), var(--hover) 50%); }
+.theory-words { display: grid; }
+.theory-words strong { font-size: 22.5px; line-height: 1.3; }
+.theory-words span { font-size: 14px; color: var(--secondary); }
+.theory-card > :is(.icon, .spinner) { margin-left: auto; color: var(--accent); }
+.energy-picture { flex: none; }
+
+/* A card, its number on the thread at its left */
+.cover-list { display: grid; min-width: 0; }
+.bench-card { position: relative; display: grid; grid-template-columns: 190px minmax(0, 1fr) 44px; align-items: center; gap: 0 22px; min-height: 228px; margin: 6px 0 6px 64px; padding: 14px 22px; border: 1.2px solid transparent; border-radius: 18px; background: linear-gradient(var(--raised), var(--card) 50%); cursor: pointer; transition: transform 0.15s; }
+.bench-card:hover { background: linear-gradient(var(--raised), var(--hover) 50%); }
+.bench-card:active:not(:has(button:active)) { transform: scale(0.985); }
+.bench-card[data-current="true"] { border-color: var(--accent); }
+.bench-card:has(.way:focus-visible) { outline: 2px solid var(--accent); outline-offset: -3px; }
+.card-node { position: absolute; left: -48px; top: calc(50% - 15px); z-index: 1; display: grid; place-items: center; width: 32px; height: 32px; border: 2px solid var(--pill); border-radius: 50%; background: var(--surface); color: var(--secondary); font-size: 12px; font-weight: 600; }
+.bench-card::before { content: ""; position: absolute; left: -33px; top: -8px; bottom: -8px; border-left: 2px solid var(--pill); }
+.bench-card:first-child::before { top: 50%; }
+.bench-card:last-child::before { bottom: 50%; }
+.bench-card:is(:hover, [data-current="true"], :has(.way:focus-visible)) .card-node { border-color: var(--accent); color: var(--accent); }
+.card-badge { position: absolute; top: -3px; right: 22px; padding: 1px 10px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-size: 12px; font-weight: 600; }
+.bench-card figure { display: grid; justify-items: center; gap: 4px; color: var(--secondary); font-size: 13px; }
+.element-picture { max-width: 100%; height: auto; }
+.card-words { display: grid; justify-items: start; gap: 6px; min-width: 0; }
+.bench-card h2 { display: flex; align-items: baseline; gap: 10px; font-size: 22.5px; line-height: 1.3; }
+.bench-card h2 small { font-size: 14.5px; font-weight: 600; color: var(--secondary); }
+.card-role { font-size: 14px; color: var(--secondary); }
+.card-choices { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.card-choice { display: grid; justify-items: start; gap: 2px; }
+.card-choice .caption { font-size: 12px; }
+.way { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: none; border-radius: 50%; background: var(--raised); color: var(--accent); }
+.way .icon { width: 22px; height: 22px; stroke-width: 2.2; }
+.bench-card:is(:hover, [data-current="true"], :has(.way:focus-visible)) .way { background: var(--accent); color: var(--on-accent); }
+.way:focus-visible { outline: none; }
+
+/* The phases of a bench, numbered stops on a line; the last stretch, dashed, leads to the real case */
+.track { display: flex; }
+.stop { position: relative; width: 86px; display: grid; justify-items: center; gap: 4px; padding: 3px 0; border: none; border-radius: 8px; background: none; color: var(--secondary); font-size: 12.5px; }
+.stop + .stop::before { content: ""; position: absolute; top: 17px; right: calc(50% + 15px); width: calc(100% - 30px); border-top: 2px solid var(--field-border); }
+.stop[data-done="true"] + .stop::before { border-color: var(--ready); }
+.stop:last-child::before { border-top-style: dashed; }
+.stop-disc { display: grid; place-items: center; width: 22px; height: 22px; margin: 4px; border: 1.6px solid var(--field-border); border-radius: 50%; background: var(--card); font-size: 12px; font-weight: 600; }
+.stop-disc .icon { width: 14px; height: 14px; stroke-width: 3; }
+.stop[data-done="true"] { color: var(--ready); }
+.stop[data-done="true"] .stop-disc { background: var(--ready); border-color: var(--ready); color: var(--on-accent); }
+.stop:hover .stop-disc { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--border); }
+.stop[aria-checked="true"] { color: var(--text); font-weight: 600; }
+.stop[aria-checked="true"] .stop-disc { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent); }
+.stop[aria-checked="true"]:not([data-done="true"]) .stop-disc { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 1240px) { .cover { gap: 24px; } .cover h1 { font-size: 44px; } }
+@media (max-width: 1099px) { .cover { grid-template-columns: minmax(0, 860px); align-content: start; } .cover h1 { font-size: 40px; } .theory-card { max-width: 400px; } .cover-loading { justify-self: stretch; } }
+@media (any-pointer: fine) and (min-width: 720px) { .card-choice .choice { min-height: calc(var(--touch) - 6px); } }
+@media (any-pointer: coarse) { .stop { min-height: 44px; } }
+@media (max-width: 719px) {
+  .cover { padding: 20px 16px max(24px, env(safe-area-inset-bottom)); gap: 16px; }
+  .cover-words { gap: 8px; }
+  .cover h1 { font-size: 32px; }
+  .cover-lead { font-size: 16px; }
+  .theory-card { max-width: none; margin-top: 8px; }
+  .bench-card { grid-template-columns: minmax(0, 1fr) 44px; min-height: 0; margin-left: 0; padding: 16px; }
+  .bench-card::before, .card-node { display: none; }
+  .bench-card figure { grid-column: 1; grid-row: 1; justify-self: start; width: 132px; }
+  .bench-card .way { grid-column: 2; grid-row: 1; }
+  .card-words { grid-column: 1 / -1; }
+  .stop { width: calc((100vw - 68px) / 4); }
+}

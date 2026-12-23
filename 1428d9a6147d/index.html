@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  CAE Fundamentals on the web: the page. app.js fills it; the bench runs in Python in worker.js. Every text comes from
+  the bridge or from texts.json. No script or style is written here: the policy web/build.py puts in the head forbids it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/ 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#10151C">
+<meta name="color-scheme" content="dark">
+<title>CAE Fundamentals</title>
+<link rel="icon" href="icons/app.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/selawk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cover.css">
+<link rel="stylesheet" href="bench.css">
+<link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="solver.css">
+<link rel="stylesheet" href="results.css">
+<link rel="stylesheet" href="howto.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="results_guide.css">
+<link rel="stylesheet" href="pre.css">
+<link rel="stylesheet" href="chapter.css">
+</head>
+<body>
+<noscript><p class="no-script" lang="pt-BR">O CAE Fundamentals precisa de JavaScript para calcular.</p><p class="no-script" lang="en">CAE Fundamentals needs JavaScript to compute.</p></noscript>
+<header class="bar" id="bar"></header>
+<main id="cover" class="cover" hidden></main>
+<main id="bench" class="bench" hidden>
+  <div class="head" id="head"></div>
+  <nav class="stages" id="stages"></nav>
+  <section class="stage-scene" id="scene-area">
+    <div class="scene" id="scene"></div>
+    <div class="scene-tools" id="scene-tools" data-over-scene></div>
+    <div class="guide-button" id="guide-button" data-over-scene></div>
+    <section class="quality-box" id="quality" data-over-scene></section>
+    <section class="quality-help" id="quality-help" data-over-scene></section>
+    <div class="legend" id="legend" data-over-scene></div>
+    <div class="scene-caption" id="caption" data-over-scene></div>
+    <div class="scene-hint" id="hint" data-over-scene></div>
+    <section class="scene-note" id="note" data-over-scene></section>
+    <div class="toast-slot" id="toast" data-over-scene></div>
+    <div class="strip-slot" id="strip" data-over-scene></div>
+    <div class="shade" id="shade-card" data-over-scene hidden></div>
+    <div class="shade" id="shade-notice" data-over-scene hidden></div>
+  </section>
+  <div class="panels" id="panels">
+    <section class="card-slot" id="card"></section>
+    <section class="left" id="left"></section>
+    <aside class="right" id="right"></aside>
+  </div>
+  <div class="notice-slot" id="notice"></div>
+  <div class="foot" id="foot"></div>
+  <footer class="status" id="status"></footer>
+</main>
+<main id="chapter" class="chapter" hidden></main>
+<div id="how-to"></div>
+<div id="guide"></div>
+<div class="only-heard" id="said" role="status" aria-live="polite"></div>
+<div class="only-heard" id="warned" role="alert"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>

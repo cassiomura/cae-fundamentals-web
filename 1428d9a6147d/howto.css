@@ -1,0 +1,139 @@
+/* The "How it works" card (howto.js): a dialog over the bench on a computer, the whole screen on a phone. The colours
+   are theme.css's. */
+.howto-veil {
+  position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center;
+  background: color-mix(in srgb, var(--deep) 78%, transparent);
+}
+.howto-card {
+  box-sizing: border-box; width: min(760px, calc(100vw - 32px)); height: min(700px, calc(100dvh - 32px));
+  display: flex; flex-direction: column; padding: 16px 24px 20px; border-radius: 14px; outline: none;
+  background: var(--card); color: var(--text); font-family: inherit;
+  box-shadow: 0 0 0 1px var(--border), 0 24px 60px color-mix(in srgb, var(--deep) 80%, transparent);
+}
+.howto-card * { box-sizing: border-box; }
+.howto-card p, .howto-card h2 { margin: 0; }
+.howto-card sub, .howto-card sup { font-size: 0.7em; line-height: 0; }
+
+.howto-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.howto-title { font-size: 22px; line-height: 29px; font-weight: 600; }
+.howto-subtitle { font-size: 15px; line-height: 21px; color: var(--secondary); }
+.howto-formula {
+  min-height: 52px; display: flex; flex-direction: column; justify-content: center; text-align: center;
+  font-size: 27px; line-height: 38px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.howto-formula div { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 26px; }
+.howto-formula span { white-space: nowrap; }
+.howto-stage { flex: 1; min-height: 0; overflow: auto; margin-top: 6px; border-radius: 10px; background: var(--surface); outline: none; }
+.howto-blocks { min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; }
+.howto-words { padding-top: 12px; min-height: 98px; }
+.howto-note { font-size: 15px; line-height: 21px; color: var(--secondary); margin-bottom: 6px; text-align: center; text-wrap: balance; }
+.howto-sentence { font-size: 19px; line-height: 27px; color: var(--prose); text-wrap: pretty; }
+
+/* The controls: 44 px to the finger */
+.howto-foot { display: flex; align-items: center; gap: 12px; padding-top: 10px; }
+.howto-track { flex: 1; display: flex; gap: 6px; }
+.howto-segment { flex: 1; min-width: 44px; height: 44px; padding: 0; border: none; border-radius: 6px; background: transparent; cursor: pointer; }
+.howto-segment span { display: block; height: 5px; border-radius: 3px; background: var(--check-border); }
+.howto-segment.howto-reached span { background: var(--accent); }
+.howto-segment[aria-current] span { height: 9px; }
+.howto-button {
+  flex: none; width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--button-border); border-radius: 10px; background: var(--raised); color: var(--text); cursor: pointer;
+}
+.howto-button[aria-disabled="true"] { color: var(--disabled); border-color: var(--border); background: transparent; cursor: default; }
+.howto-button svg { fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.howto-close { border-color: transparent; background: transparent; color: var(--secondary); margin-right: -10px; }
+@media (hover: hover) {
+  .howto-button:not([aria-disabled="true"]):hover { background: var(--hover); border-color: var(--accent); }
+  .howto-segment:not(.howto-reached):hover span { background: var(--secondary); }
+}
+.howto-card button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* What each ink says: the element, the load, the moment, the answer */
+.howto-card { --first: var(--axis-z); --second: var(--axis-y); }
+.howto-ink-first { color: var(--first); }
+.howto-ink-second { color: var(--second); }
+.howto-ink-load { color: var(--amber); }
+.howto-ink-moment { color: var(--moment); }
+.howto-ink-answer { color: var(--accent); }
+.howto-ink-quiet { color: var(--secondary); }
+.howto-ink-guide { color: var(--disabled); }
+.howto-ink-before { color: var(--field-border); }
+
+/* The drawings */
+.howto-drawing { display: block; flex: none; max-width: 100%; overflow: visible; }
+.howto-drawing path { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.howto-drawing text { fill: currentColor; font-variant-numeric: tabular-nums; }
+.howto-drawing .howto-head-of-arrow { fill: currentColor; stroke: none; }
+.howto-draw-line.howto-ink-first, .howto-draw-shaft.howto-ink-first { color: var(--steel-line); }
+.howto-draw-line.howto-ink-second, .howto-draw-shaft.howto-ink-second { color: var(--aluminum-line); }
+.howto-draw-area.howto-ink-first { color: var(--steel-line); }
+.howto-draw-area.howto-ink-second { color: var(--aluminum-line); }
+.howto-drawing .howto-draw-area path { fill: color-mix(in srgb, currentColor 34%, transparent); }
+.howto-draw-wall { color: var(--secondary); }
+.howto-draw-node circle { fill: var(--surface); stroke: var(--text); stroke-width: 2.5; }
+.howto-draw-shaft rect { fill: currentColor; }
+.howto-draw-shaft .howto-shine { fill: var(--text); opacity: 0.16; }
+.howto-draw-shaft .howto-painted { stroke: var(--text); }
+.howto-draw-dial circle { fill: none; stroke: var(--secondary); stroke-width: 2; }
+.howto-draw-dial .howto-sector { fill: currentColor; stroke: none; opacity: 0.3; }
+.howto-draw-dial .howto-zero { stroke: var(--secondary); }
+
+/* The matrices */
+.howto-algebra { width: 100%; padding: 8px 4px; text-align: center; }
+.howto-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.howto-group { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.howto-caption { font-size: 15px; line-height: 20px; padding-bottom: 6px; color: var(--secondary); }
+.howto-caption.howto-ink-first { color: var(--first); }
+.howto-caption.howto-ink-second { color: var(--second); }
+.howto-sign { font-size: 21px; white-space: nowrap; }
+.howto-grid { position: relative; display: inline-grid; gap: 5px; align-items: center; justify-items: stretch; }
+.howto-cell {
+  min-width: 56px; height: 46px; padding: 0 5px; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  border: 2px solid transparent; border-radius: 6px; font-size: 20px; font-variant-numeric: tabular-nums;
+}
+.howto-look-first { background: color-mix(in srgb, var(--steel-line) 38%, var(--surface)); }
+.howto-look-second { background: color-mix(in srgb, var(--aluminum-line) 38%, var(--surface)); }
+.howto-look-shared, .howto-look-marked { background: var(--cause-border); border-color: var(--amber); }
+.howto-look-leaving { color: var(--disabled); border: 1px dashed var(--field-border); }
+.howto-name { font-size: 15px; line-height: 20px; padding: 0 4px; text-align: center; color: var(--secondary); white-space: nowrap; }
+.howto-row { padding-right: 12px; }
+.howto-brackets { position: absolute; inset: -5px -8px; pointer-events: none; }
+.howto-brackets::before, .howto-brackets::after { content: ""; position: absolute; top: 0; bottom: 0; width: 8px; border: 2px solid var(--secondary); }
+.howto-brackets::before { left: 0; border-right: none; }
+.howto-brackets::after { right: 0; border-left: none; }
+.howto-matrix { padding: 5px 8px; }
+.howto-small .howto-cell { min-width: 46px; height: 36px; font-size: 17px; }
+.howto-small [data-columns="6"] { gap: 3px; }
+.howto-small [data-columns="6"] .howto-cell { min-width: 41px; padding: 0 2px; font-size: 16px; }
+.howto-grid[data-columns="1"] .howto-cell { min-width: 40px; }
+.howto-term { min-width: 0; height: 36px; padding: 0 8px; font-size: 17px; }
+.howto-term.howto-ink-load { font-weight: 600; padding: 0; }
+.howto-then { color: var(--accent); fill: currentColor; stroke: none; flex: none; }
+.howto-then-line { stroke: currentColor; stroke-width: 4; stroke-linecap: round; }
+
+@media (max-width: 719px) {
+  .howto-card { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); }
+  .howto-formula { font-size: 21px; line-height: 30px; min-height: 40px; }
+  .howto-words { min-height: 118px; padding-top: 10px; }
+  .howto-sentence { font-size: 17px; line-height: 24px; }
+  .howto-foot { gap: 8px; }
+  .howto-track { gap: 2px; }
+  .howto-segment { min-width: 40px; }
+  .howto-group { gap: 6px; }
+  .howto-line { gap: 10px; }
+  .howto-term { padding: 0 6px; }
+  .howto-cell { min-width: 48px; height: 40px; font-size: 18px; }
+  .howto-grid[data-columns="4"] .howto-cell { min-width: 44px; }
+  .howto-small .howto-cell { min-width: 42px; height: 32px; font-size: 16px; }
+  .howto-small [data-columns="6"] .howto-cell { font-size: 14px; }
+  .howto-turning { flex-basis: 100%; height: 34px; }
+  .howto-then { transform: rotate(90deg); width: 34px; }
+}
+@media (max-width: 719px) and (max-height: 700px) {
+  .howto-words { min-height: 96px; }
+  .howto-sentence { font-size: 16px; line-height: 22px; }
+  .howto-turning { flex-basis: auto; height: auto; }
+  .howto-cell { height: 36px; }
+  .howto-small .howto-cell { height: 30px; }
+}

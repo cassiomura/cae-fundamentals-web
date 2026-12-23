@@ -1,0 +1,88 @@
+/* The Pre-processing over the scene: the palette, the mesh quality and its (?), the triad. The window's
+   (cae_lab/gui/style.py), its letters never under 12 px. */
+.palette { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 5px 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--block); }
+.palette-choice { display: flex; align-items: center; gap: 4px; }
+.palette-caption { padding: 0 6px 0 8px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--secondary); }
+.palette-rule { width: 1px; height: 24px; background: var(--border); }
+.tool { position: relative; display: flex; align-items: center; gap: 6px; min-height: max(40px, var(--small)); min-width: max(40px, var(--small)); padding: 0 18px 0 9px; border: 1px solid transparent; border-radius: 8px; background: none; white-space: nowrap; }
+.tool .icon { color: var(--secondary); }
+.tool kbd { position: absolute; right: 5px; bottom: 2px; font-family: inherit; font-size: 12px; line-height: 1; color: var(--secondary); }
+.tool:hover:enabled { background: var(--hover); }
+.tool[aria-checked="true"], .tool[aria-pressed="true"] { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+.tool[aria-pressed="true"] .icon { color: var(--accent); }
+.tool:disabled { color: var(--disabled); }
+.tool:disabled[aria-checked="true"] { color: var(--secondary); }
+.stage-scene { container: scene / inline-size; }
+@container scene (max-width: 640px) { .thick-tool > span { display: none; } .thick-tool { padding-right: 18px; } }
+@container scene (max-width: 560px) { .palette-caption { display: none; } }
+@container scene (max-width: 480px) { .palette .tool > .icon { display: none; } .palette .thick-tool > .icon { display: block; } }
+
+.quality-box, .quality-help { position: absolute; z-index: 3; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.quality-box:empty, .quality-help:empty { display: none; }
+.quality-box { right: 174px; bottom: 16px; width: 330px; animation: rise 0.22s cubic-bezier(0.16, 1, 0.3, 1) 0.04s backwards; }
+.quality-help { width: 270px; animation: note 0.15s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+@container scene (max-width: 640px) { .quality-box { right: 16px; bottom: 176px; width: min(330px, 100% - 32px); } }
+.quality-box h2, .quality-help h3, .quality-panel h2, .quality-inside h3 { font-size: 13.5px; }
+.quality-heads, .quality-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) 46px 46px 46px; align-items: center; gap: 0 2px; padding: 0 6px; }
+.quality-heads { font-size: 12px; color: var(--secondary); text-align: right; }
+.quality-heads span:first-child { grid-column: 4; }
+.quality-row { position: relative; min-height: max(26px, var(--small)); border: 1px solid transparent; border-radius: 6px; font-size: 13.5px; color: var(--prose); }
+.quality-row output:nth-of-type(1) { grid-column: 4; }
+.quality-row output { font: 12.5px var(--mono); text-align: right; color: var(--secondary); }
+.quality-row output[data-worst="true"] { color: var(--text); font-weight: 600; }
+.quality-row[data-applies="true"]:hover { background: var(--hover); }
+.quality-row[data-on="true"] { background: var(--selected); border-color: var(--accent); }
+.quality-row[data-applies="false"], .quality-row[data-applies="false"] output { color: var(--secondary); }
+.quality-choice { position: absolute; inset: -1px; border: none; border-radius: 6px; background: none; }
+.quality-row > :not(.quality-choice, .help-mark) { position: relative; pointer-events: none; }
+.quality-row .help-mark { position: relative; }
+.quality-tip, .quality-help p, .quality-inside p { font-size: 12px; line-height: 1.35; color: var(--secondary); }
+.quality-uniform { font-size: 13.5px; color: var(--secondary); }
+.quality-help .quality-lead, .quality-inside .quality-lead { font-size: 13.5px; color: var(--text); }
+.quality-help pre, .quality-inside pre { margin: 0; font: 12px/1.35 var(--mono); white-space: pre-wrap; color: var(--ready); }
+.quality-inside { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--block); }
+.quality-figure { width: 100%; font-size: 11.5px; text-anchor: middle; }
+.quality-element { fill: var(--steel); }
+.quality-scale { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 0; font-size: 12px; color: var(--secondary); }
+.quality-scale div { grid-column: 1 / -1; display: flex; height: 8px; }
+.quality-scale i { flex: 1; }
+.quality-scale span:last-child { text-align: right; }
+.histogram-bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 3px; height: 54px; }
+.histogram-bars span { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; border-bottom: 1px solid var(--border); }
+.histogram-bars i { width: 100%; border-radius: 1.5px; }
+.histogram-bars small { font-size: 12px; line-height: 15px; color: var(--secondary); }
+.histogram-scale { display: flex; justify-content: space-between; padding-top: 3px; font-size: 12px; color: var(--secondary); }
+.histogram-scale span:not(:nth-child(2)) { font-family: var(--mono); }
+
+/* the triad of the bench: of the guide's, at the corner */
+.scene-stage > .triad { z-index: 2; bottom: 4px; }
+
+/* the lists of the column */
+.units-line { font-size: 13.5px; color: var(--secondary); }
+.colour-by { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13.5px; color: var(--secondary); }
+.colour-by .segments { background: var(--deep); padding: 2px; }
+.colour-by .choice { flex: none; min-height: max(26px, calc(var(--touch) - 8px)); padding: 2px 10px; font-size: 13.5px; }
+@media (any-pointer: coarse) { .colour-by .choice { min-height: 44px; } }
+.mesh-block[data-on="true"] { background: var(--selected); border-color: var(--accent); }
+.mesh-block .good { color: var(--ready); }
+.fold { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: max(28px, var(--small)); margin-left: -4px; padding: 0 4px; border: none; border-radius: 6px; background: none; text-align: left; }
+.fold:hover { background: var(--hover); }
+.fold h2 { flex: 1; }
+.fold i { width: 14px; font-style: normal; text-align: center; color: var(--secondary); }
+.fold .count { min-width: 24px; padding: 0 7px; border-radius: 9px; background: var(--pill); font-size: 12.5px; line-height: 18px; text-align: center; }
+.block-head { gap: 8px; }
+.rows li[data-selected="true"] { box-shadow: inset 0 0 0 1px var(--accent); }
+.problem { font-size: 13px; color: var(--amber); }
+.empty { font-size: 13px; color: var(--secondary); }
+.add-menu { display: flex; flex-wrap: wrap; gap: 6px; }
+.add-menu button { min-height: max(30px, var(--small)); padding: 4px 11px; border: 1px solid var(--button-border); border-radius: 6px; background: var(--deep); font-size: 13.5px; }
+.add-menu button:hover:enabled { border-color: var(--accent); }
+.add-menu button:disabled { background: none; border-color: var(--border); color: var(--disabled); }
+/* one slot at the end of a row: ✓, or ✕ under the pointer of a mouse */
+@media (hover: hover) {
+  .rows li { position: relative; }
+  .rows li > .square { position: absolute; right: 2px; opacity: 0; }
+  .rows li:is(:hover, :focus-within) > .square { opacity: 1; }
+  .rows li:is(:hover, :focus-within):has(> .square) .row > .icon { visibility: hidden; }
+}

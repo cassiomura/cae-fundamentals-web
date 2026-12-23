@@ -6,7 +6,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<base href="./555d31c9d893/">
+<base href="./1428d9a6147d/">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/ 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self' https://cdn.jsdelivr.net/pyodide/v0.29.5/full/; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
@@ -20,7 +20,13 @@
 <link rel="stylesheet" href="cover.css">
 <link rel="stylesheet" href="bench.css">
 <link rel="stylesheet" href="scene.css">
+<link rel="stylesheet" href="solver.css">
+<link rel="stylesheet" href="results.css">
 <link rel="stylesheet" href="howto.css">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="results_guide.css">
+<link rel="stylesheet" href="pre.css">
+<link rel="stylesheet" href="chapter.css">
 </head>
 <body>
 <noscript><p class="no-script" lang="pt-BR">O CAE Fundamentals precisa de JavaScript para calcular.</p><p class="no-script" lang="en">CAE Fundamentals needs JavaScript to compute.</p></noscript>
@@ -32,7 +38,15 @@
   <section class="stage-scene" id="scene-area">
     <div class="scene" id="scene"></div>
     <div class="scene-tools" id="scene-tools" data-over-scene></div>
+    <div class="guide-button" id="guide-button" data-over-scene></div>
+    <section class="quality-box" id="quality" data-over-scene></section>
+    <section class="quality-help" id="quality-help" data-over-scene></section>
     <div class="legend" id="legend" data-over-scene></div>
+    <div class="scene-caption" id="caption" data-over-scene></div>
+    <div class="scene-hint" id="hint" data-over-scene></div>
+    <section class="scene-note" id="note" data-over-scene></section>
+    <div class="toast-slot" id="toast" data-over-scene></div>
+    <div class="strip-slot" id="strip" data-over-scene></div>
     <div class="shade" id="shade-card" data-over-scene hidden></div>
     <div class="shade" id="shade-notice" data-over-scene hidden></div>
   </section>
@@ -45,7 +59,9 @@
   <div class="foot" id="foot"></div>
   <footer class="status" id="status"></footer>
 </main>
+<main id="chapter" class="chapter" hidden></main>
 <div id="how-to"></div>
+<div id="guide"></div>
 <div class="only-heard" id="said" role="status" aria-live="polite"></div>
 <div class="only-heard" id="warned" role="alert"></div>
 <script src="app.js" type="module"></script>

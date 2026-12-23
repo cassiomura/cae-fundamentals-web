@@ -1,0 +1,90 @@
+/* The Post-processing: the lists that open, the energy balance, the words over the scene, and the validation's column with
+   the panel of a (?). The window's (cae_lab/gui/style.py), its letters never under 12 px. */
+.dropdown { display: grid; grid-template-columns: 88px minmax(0, 1fr); align-items: center; gap: 10px; }
+.dropdown label { font-size: 13.5px; color: var(--secondary); }
+.dropdown-box { position: relative; display: block; }
+.dropdown select { width: 100%; min-height: var(--touch); padding: 4px 32px 4px 8px; border: 1px solid var(--button-border); border-radius: 6px; background: var(--raised); color: var(--text); font: inherit; appearance: none; text-overflow: ellipsis; cursor: pointer; }
+.dropdown select:hover:enabled { border-color: var(--accent); }
+.dropdown select:disabled { color: var(--secondary); opacity: 1; cursor: default; border-style: dashed; }
+.dropdown .icon { position: absolute; right: 9px; top: calc(50% - 8px); width: 16px; height: 16px; color: var(--secondary); pointer-events: none; }
+.dropdown select:disabled + .icon { visibility: hidden; }
+.options.results .choice { padding-block: 5px; }
+.options.results .choice small { font-size: 12.5px; }
+.energy .block { gap: 10px; background: var(--block); }
+.energy .block > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 8px; font-size: 14px; }
+.energy dt { grid-column: 1 / -1; color: var(--secondary); }
+.energy-formula { font: 15px/1.3 Cambria, Georgia, serif; }
+
+/* over the scene */
+.scene-caption { position: absolute; left: 16px; top: 82px; z-index: 1; max-width: min(520px, 100% - 190px); display: grid; gap: 3px; font-size: 13.5px; line-height: 1.35; color: var(--secondary); pointer-events: none; }
+.scene-caption[data-of="thick"] { color: var(--accent); }
+.scene-caption:empty, .scene-hint:empty, .scene-note:empty { display: none; }
+.scene-hint { position: absolute; left: 206px; right: 150px; bottom: 16px; z-index: 1; display: grid; justify-items: center; pointer-events: none; }
+.scene-hint p { padding: 5px 16px; border-radius: 8px; background: var(--deep); font-size: 12.5px; line-height: 1.35; text-align: center; color: var(--secondary); }
+@media (hover: none) { .scene-hint:not([data-held]) { display: none; } }       /* it speaks of the pointer of a mouse */
+.scene-note { position: absolute; right: 12px; z-index: 5; width: min(340px, 100% - 24px); max-height: calc(100% - 32px); overflow: auto; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); animation: note 0.15s ease-out; }
+@keyframes note { from { opacity: 0; transform: translateX(4px); } }
+.scene-note, .note-inside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; align-content: start; }
+.note-inside { padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--block); }
+.scene-note h3, .note-inside h3 { font-size: 14px; }
+.scene-note p, .note-inside p { font-size: 12.5px; line-height: 1.4; color: var(--prose); }
+.scene-note .note-lead, .note-inside .note-lead { font-size: 13.5px; color: var(--text); }
+.scene-note .note-formula, .note-inside .note-formula { font-size: 16.5px; line-height: 1.2; color: var(--text); overflow-x: auto; overflow-y: hidden; }
+.scene-note .note-formula:nth-of-type(1), .note-inside .note-formula:nth-of-type(1) { font-size: 19px; }
+.note-symbols { display: grid; gap: 5px; font-size: 12.5px; color: var(--secondary); }
+.note-symbols > div { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; }
+.note-symbols dt { font-size: 17px; line-height: 1; color: var(--text); }
+.note-symbols dd:last-child { font-family: var(--mono); color: var(--text); }
+.note-symbols [data-coordinate="true"] dt { grid-row: 1 / 3; align-self: start; color: var(--theory-ink); }
+.note-symbols [data-coordinate="true"] dd { grid-column: 2 / -1; }
+.note-symbols [data-coordinate="true"] dd:first-of-type { font-size: 13px; color: var(--text); }
+.note-symbols [data-coordinate="true"] dd:last-child { font-family: inherit; color: var(--secondary); }
+
+/* the validation's column */
+.validation { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 4px; }
+.validation hr, .scene-note hr, .note-inside hr { width: 100%; height: 1px; margin: 0; border: none; background: var(--border); }
+.verdict-line { display: flex; align-items: flex-start; gap: 6px; }
+.verdict-line h2 { display: flex; align-items: flex-start; gap: 6px; font-size: 15.5px; color: var(--amber); }
+.verdict-line .icon { width: 17px; height: 22px; }
+.verdict[data-agrees="true"] .verdict-line h2 { color: var(--ready); }
+.stiffness { font-size: 13px; color: var(--prose); }
+.error-head { display: flex; justify-content: space-between; padding-right: 8px; }
+.errors { display: grid; gap: 6px; }
+.errors li { display: grid; gap: 6px; }
+.error-row { position: relative; display: flex; align-items: center; gap: 6px; min-height: max(32px, var(--touch)); padding: 0 8px; border: 1px solid transparent; border-radius: 8px; font-size: 13.5px; color: var(--prose); }
+.error-row:hover { background: var(--hover); }
+.error-row[data-on="true"] { background: var(--selected); border-color: var(--accent); }
+.error-choice { position: absolute; inset: -1px; border: none; border-radius: 8px; background: none; }          /* under what the row says: its (?) is a button of its own */
+.error-row > :not(.error-choice, .help-mark) { position: relative; pointer-events: none; }
+.error-row output { margin-left: auto; font: 12.5px var(--mono); white-space: nowrap; }
+.error-row .help-mark { position: relative; flex: none; }
+.verdict-line .help-mark { flex: none; }
+.pair-bars { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 12px; font-size: 13.5px; }
+.pair-bars > div { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; height: 24px; --ink: var(--accent); }
+.pair-bars .analytical { --ink: var(--theory-ink); }
+.pair-bars dt { color: var(--ink); }
+.pair-bars dd { font: 12.5px var(--mono); }
+.pair-track { position: relative; height: 6px; border-radius: 3px; background: var(--border); }
+.pair-track i { position: absolute; top: 0; height: 100%; min-width: 6px; border-radius: 3px; background: var(--ink); }
+.pair-track b { position: absolute; top: -8px; width: 1px; height: 22px; background: var(--secondary); }
+.link { justify-self: start; min-height: var(--small); padding: 0; border: none; background: none; font-size: 13.5px; color: var(--accent); text-align: left; }
+.link:hover { text-decoration: underline; }
+.validation strong { font-size: 14px; }
+.validation .lines { display: grid; gap: 5px; font-size: 13px; }
+.validation .aside { font-size: 12.5px; }
+
+/* the button of the foot */
+.main.opened { background: var(--selected); border-color: var(--accent); color: var(--accent); }
+.main.opened:hover { background: var(--hover); }
+.foot { position: relative; }
+.lock-note { display: grid; gap: 2px; padding: 7px 10px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); font-size: 12.5px; line-height: 1.35; color: var(--secondary); }
+.lock-note strong { color: var(--prose); }
+@media (hover: hover) {
+  .lock-note { position: absolute; left: var(--edge); right: var(--edge); bottom: calc(100% - 4px); z-index: 7; visibility: hidden; }
+  .foot:hover .lock-note, .foot:focus-within .lock-note { visibility: visible; }
+}
+@media (max-width: 719px) {
+  .energy { order: 7; }
+  .lock-note { flex: 1 0 100%; }
+  .right .validation { padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); }
+}

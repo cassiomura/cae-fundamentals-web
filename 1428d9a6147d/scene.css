@@ -1,0 +1,63 @@
+/*
+ * CAE Fundamentals, the web version: the scene (scene.js). It fills its container, which gives it its size. Colours only
+ * from theme.css; the label's own comes from the bridge (--label).
+ */
+.scene-stage { position: relative; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: var(--surface); color: var(--text);
+               touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; outline: none; }
+.scene-stage:active { cursor: grabbing; }
+.scene-stage.over { cursor: pointer; }
+.scene-stage[data-hand="takes"] { cursor: grab; }
+.scene-stage[data-hand="axis"] { cursor: move; }
+.scene-stage[data-hand="holds"] { cursor: grabbing; }
+.scene-stage:focus-visible::after { content: ""; position: absolute; inset: 0; border: 2px solid var(--accent); pointer-events: none; }
+.scene-stage[data-hand="holds"]::after { display: none; }                              /* X, Y, Z and Esc are not a way through the page */
+.scene-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.scene-help { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.scene-labels { position: absolute; inset: 0; pointer-events: none; font-size: 13px; line-height: 1; }
+.scene-label { position: absolute; left: 0; top: 0; box-sizing: border-box; display: flex; align-items: center; width: max-content;
+               height: 24px; border-radius: 5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.scene-label[hidden] { display: none; }
+
+/* a support or a load: its letter on its colour, what it is beside it */
+.scene-label-badge { border: 1.2px solid var(--label); background: var(--deep); }
+.scene-label-letter { flex: none; display: grid; place-items: center; width: 22px; height: 100%; border-radius: 3px 0 0 3px;
+                      background: var(--label); color: var(--on-accent); font-weight: 600; }
+.scene-label-badge .scene-label-text { padding: 0 9px 0 8px; }
+.scene-label.disc { justify-content: center; width: 24px; border-radius: 50%; background: var(--label); }
+.scene-label.disc .scene-label-letter { width: auto; background: none; }
+.scene-label.disc .scene-label-text { display: none; }
+
+/* what acts on the nodes of a solved bench, with its numbers; faint while the theory is on show */
+.scene-label-acts { padding: 0 7px; border: 1px solid var(--label); background: var(--surface); color: var(--label); }
+.scene-label.faded { opacity: 0.35; }
+
+/* MIN and MAX: on the colour of their band */
+.scene-label-extreme { padding: 0 8px; border-radius: 3px; background: var(--label); color: var(--label-ink); font-weight: 600; }
+
+/* the node or the element under the pointer */
+.scene-label-tag { padding: 0 10px; border: 1.2px solid var(--label); border-radius: 12px; background: var(--deep); }
+
+/* the reading beside the pointer */
+.scene-reading { position: absolute; left: 0; top: 0; z-index: 1; display: grid; grid-template-columns: auto auto; gap: 5px 18px;
+                 width: max-content; max-width: calc(100% - 8px); box-sizing: border-box; padding: 9px 12px; border: 1px solid var(--check-border);
+                 border-radius: 8px; background: var(--deep); font-size: 13px; line-height: 1.25; pointer-events: none; }
+.scene-reading[hidden] { display: none; }
+.scene-reading-title { grid-column: 1 / -1; font-weight: 600; }
+.scene-reading-caption { text-align: right; color: var(--secondary); }
+.scene-reading-title:has(+ .scene-reading-caption) { grid-column: auto; }
+.scene-reading-place { grid-column: 1 / -1; color: var(--secondary); }
+.scene-reading-value { text-align: right; font-variant-numeric: tabular-nums; }
+.scene-reading-value.alone { grid-column: 1 / -1; text-align: left; }
+
+/* the quarter turns of a piece in the hand, beside the pointer: a key an axis, in its colour */
+.turn-chip { position: absolute; left: 0; top: 0; z-index: 1; display: flex; align-items: center; gap: 5px; width: max-content; padding: 5px 9px 5px 6px;
+             border: 1px solid var(--border); border-radius: 6px; background: var(--raised); color: var(--secondary); font-size: 13px; line-height: 1; pointer-events: none; }
+.turn-chip[hidden] { display: none; }
+.turn-chip kbd { --axis: var(--disabled); display: grid; place-items: center; box-sizing: border-box; width: 20px; height: 20px; border: 1px solid var(--axis); border-radius: 4px;
+                 background: color-mix(in srgb, var(--axis) 10%, transparent); color: var(--axis); font-family: inherit; font-size: 12px; font-weight: 600; }
+.turn-chip kbd.turned { border-width: 1.6px; background: color-mix(in srgb, var(--axis) 31%, transparent); }
+.turn-chip .turn-x { --axis: var(--axis-x); }
+.turn-chip .turn-y { --axis: var(--axis-y); }
+.turn-chip .turn-z { --axis: var(--axis-z); }
+.turn-chip strong { padding-left: 9px; border-left: 1px solid var(--border); font-weight: 500; line-height: 18px; color: var(--text); }
